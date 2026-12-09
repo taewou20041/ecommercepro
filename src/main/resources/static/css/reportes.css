@@ -1,0 +1,227 @@
+/* reportes.css - Estilos Exclusivos y Corregidos */
+
+:root {
+    --bg: #f8f9fa;
+    --text: #0f172a;
+    --brand: #667eea;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); }
+
+/* ============ 1. NAVBAR (COPIADO DEL ADMIN PARA QUE SEA IGUAL) ============ */
+.navbar {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 0;
+}
+
+/* ESTA CLASE ES LA CLAVE PARA CENTRAR */
+.navbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;          /* Centrado horizontal */
+    padding: 0.8rem 2rem;
+    display: flex;           /* Ordena horizontalmente */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 12px;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;           /* Ordena botones horizontalmente */
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-item {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+}
+
+.nav-item:hover, .nav-item.active { background: rgba(255, 255, 255, 0.2); color: white; }
+
+.btn-logout {
+    background: rgba(255, 65, 65, 0.2);
+    border: 1px solid rgba(255, 65, 65, 0.4);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+/* ICONOS NAVBAR */
+.logo-img { height: 35px; width: auto; border-radius: 4px; }
+.icono-nav { width: 18px; height: 18px; object-fit: contain; filter: brightness(0) invert(1); }
+
+
+/* ============ 2. CONTENIDO DE REPORTES ============ */
+.reportes-container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+
+.header { text-align: center; margin-bottom: 2rem; }
+.header h2 { color: #333; font-size: 2rem; }
+
+.report-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 1rem;
+}
+
+/* GRID ESTADÍSTICAS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+}
+.stat-box .value { font-size: 2.2rem; font-weight: 800; }
+
+/* LISTA CLIENTES */
+.cliente-item {
+    background: #fff;
+    border: 1px solid #eee;
+    border-left: 4px solid var(--brand);
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
+
+.cliente-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+}
+
+.btn-load {
+    background: var(--brand);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.icono-small { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+
+/* ============ MODALES ============ */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6); z-index: 9999;
+    justify-content: center; align-items: center; display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white; padding: 2rem; border-radius: 15px;
+    width: 90%; max-width: 450px;
+    animation: slideUp 0.3s ease;
+}
+
+/* === CABECERA DEL MODAL (Título a la izq, X a la derecha) === */
+.modal-header {
+    display: flex;
+    justify-content: space-between; /* Separa los elementos */
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modal-header h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detalle-fila { display: flex; align-items: center; gap: 15px; margin-bottom: 1rem; }
+.detalle-fila .icono { width: 40px; height: 40px; background: #f0f2f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.detalle-fila .icono img { width: 24px; height: 24px; }
+
+.btn-cerrar { width: 100%; padding: 10px; background: var(--brand); color: white; border: none; border-radius: 6px; cursor: pointer; margin-top: 1rem; }
+
+/* === ESTILO DEL BOTÓN X === */
+.close-btn {
+    color: #999;             /* Gris suave */
+    font-size: 28px;         /* Grande */
+    font-weight: bold;
+    cursor: pointer;         /* Manito */
+    transition: color 0.2s;
+    line-height: 1;
+    user-select: none;
+    /* Asegura que se vaya a la derecha si el flex falla por algo */
+    margin-left: auto;
+}
+
+/* EL EFECTO ROJO AL PASAR EL MOUSE */
+.close-btn:hover {
+    color: #dc3545 !important; /* Rojo intenso */
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* NUEVO ESTILO PARA EL BOTÓN "VER MENSAJE" (VERDE) */
+.btn-view-green {
+    background: #27ae60; /* Color verde bonito */
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-view-green:hover {
+    background: #219653; /* Verde un poco más oscuro al pasar el mouse */
+}
+

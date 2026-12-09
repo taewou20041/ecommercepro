@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - ECommerce Pro</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css(v=888)}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-inner">
+
+        <a th:href="@{/admin/panel}" class="brand-link">
+            <img th:src="@{/Iconos/logo.png}" alt="Logo" class="logo-img">
+            <h1 class="brand-text">ECommerce Pro - Admin</h1>
+        </a>
+
+        <div class="nav-links">
+            <a th:href="@{/admin/panel}" class="nav-item active">
+                <img th:src="@{/Iconos/grafico.png}" class="icono-nav"> Panel
+            </a>
+
+            <a th:href="@{/admin/reportes-integrados}" class="nav-item">
+                <img th:src="@{/Iconos/reporte.png}" class="icono-nav"> Reportes
+            </a>
+
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn-logout">
+                    <img th:src="@{/Iconos/salir.png}" class="icono-nav"> Salir
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="header">
+        <h2>Panel de Administración</h2>
+        <p>Gestiona productos, pedidos y clientes</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="resumen">
+            <img th:src="@{/Iconos/grafico.png}" class="icono-small"> Resumen
+        </button>
+        <button class="tab-btn" data-tab="productos">
+            <img th:src="@{/Iconos/lista.png}" class="icono-small"> Productos
+        </button>
+        <button class="tab-btn" data-tab="pedidos">
+            <img th:src="@{/Iconos/caja.png}" class="icono-small"> Pedidos
+        </button>
+        <button class="tab-btn" data-tab="clientes">
+            <img th:src="@{/Iconos/grupo.png}" class="icono-small"> Clientes
+        </button>
+    </div>
+
+    <div id="resumenContent" class="tab-content active">
+        <h3 style="margin-bottom: 1.5rem;">Resumen General</h3>
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Ingresos</h3><div class="value" id="ingresosTotales">S/ 0.00</div></div>
+            <div class="stat-card"><h3>Pedidos</h3><div class="value" id="totalPedidos">0</div></div>
+            <div class="stat-card"><h3>Clientes</h3><div class="value" id="totalClientes">0</div></div>
+            <div class="stat-card"><h3>Productos</h3><div class="value" id="totalProductos">0</div></div>
+        </div>
+        <h3 style="margin: 2rem 0 1rem 0;">⚠️ Alerta de stock mínimo</h3>
+        <div id="stockBajo" style="background: #fff7ed; border-radius: 10px; padding: 1rem;"><p style="text-align: center; color: #666;">Cargando...</p></div>
+        <h3 style="margin: 2rem 0 1rem 0;">Pedidos Recientes</h3>
+        <div id="pedidosRecientes" style="background: #f8f9fa; border-radius: 10px; padding: 1rem;"><p style="text-align: center; color: #666;">Cargando...</p></div>
+    </div>
+
+    <div id="productosContent" class="tab-content"><div id="productosLista">Cargando...</div></div>
+    <div id="pedidosContent" class="tab-content"><div id="pedidosLista">Cargando...</div></div>
+    <div id="clientesContent" class="tab-content"><div id="clientesLista">Cargando...</div></div>
+</div>
+
+<div id="modalDetalle" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><img th:src="@{/Iconos/caja.png}" class="icono-small"> Detalle Pedido <span id="mIdPedido">#</span></h3>
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/usuario.png}"></span><div><small>Cliente</small><div id="mCliente">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/comentario.png}"></span><div><small>Email</small><div id="mEmail">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/calendario.png}"></span><div><small>Fecha</small><div id="mFecha">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/historial.png}"></span><div><small>Estado</small><div id="mEstado">-</div></div></div>
+            <div id="mLineas" style="margin:10px 0;"></div>
+            <div class="detalle-total"><span>Total:</span><span id="mTotal">S/ 0.00</span></div>
+            <div id="mAcciones" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;"></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cerrar" onclick="cerrarModal()">Cerrar</button></div>
+    </div>
+</div>
+
+<div id="modalCliente" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><img th:src="@{/Iconos/grupo.png}" class="icono-small"> Cliente</h3>
+            <span class="close-btn" onclick="cerrarModalCliente()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/lista.png}"></span><div><small>ID</small><div id="mcId">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/usuario.png}"></span><div><small>Nombre</small><div id="mcNombre">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/comentario.png}"></span><div><small>Email</small><div id="mcEmail">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/telefono.png}"></span><div><small>Teléfono</small><div id="mcTelefono">-</div></div></div>
+            <div class="detalle-fila" style="border-bottom:none;"><span class="icono"><img th:src="@{/Iconos/direccion.png}"></span><div><small>Dirección</small><div id="mcDireccion">-</div></div></div>
+        </div>
+        <div class="modal-footer"><button class="btn-cerrar" onclick="cerrarModalCliente()">Cerrar</button></div>
+    </div>
+</div>
+<div id="formProductoContainer"></div>
+
+<div id="modalBorrar" class="modal-overlay" style="display: none; z-index: 3000;">
+    <div class="modal-delete-content">
+        <div style="font-size: 3rem; margin-bottom: 10px;">⚠️</div>
+
+        <h3 style="color: #333; margin-bottom: 10px;">¿Seguro que quieres eliminar?</h3>
+        <p style="color: #666; margin-bottom: 25px;">Esta acción borrará el registro permanentemente.</p>
+
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <button onclick="cerrarModalBorrar()" style="padding:10px 20px; border:1px solid #ccc; background:white; border-radius:6px; cursor:pointer;">Cancelar</button>
+
+            <button class="btn-confirm-delete" onclick="ejecutarBorradoMaestro()">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/util.js?v=11"></script>
+<script src="/js/panel.js?v=11"></script>
+</body>
+</html>

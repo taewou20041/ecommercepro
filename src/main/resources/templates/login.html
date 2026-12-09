@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">ECommerce <span>Pro</span></div>
+        <nav class="nav">
+            <a th:href="@{/}" class="link">Catálogo</a>
+            <a th:href="@{/login}" class="btn btn-primary active">Iniciar Sesión</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="panel">
+        <h1 class="title text-center">Iniciar Sesión</h1>
+        <p class="subtitle text-center">Accede a tu cuenta</p>
+
+        <form th:action="@{/login}" method="post" class="form visible">
+            <label>Email</label>
+            <input type="text" name="username" placeholder="tu@email.com" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="********" required>
+
+            <button class="btn btn-primary" type="submit">Iniciar Sesión</button>
+
+            <p class="info" th:if="${param.logout}">Sesión cerrada correctamente.</p>
+            <p class="error" th:if="${param.error}">Credenciales inválidas.</p>
+            <p class="info" th:if="${mensaje}" th:text="${mensaje}"></p>
+        </form>
+
+        <p class="hint">
+            ¿No tienes cuenta?
+            <a th:href="@{/registro}">Regístrate</a>
+        </p>
+    </section>
+</main>
+
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>

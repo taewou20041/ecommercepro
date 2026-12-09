@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de Productos</title>
+    <link rel="stylesheet" th:href="@{/css/catalogo.css(v=5)}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">ECommerce <span>Pro</span></div>
+        <nav class="nav">
+            <a th:href="@{/}" class="link">Catálogo</a>
+            <a th:href="@{/carrito}" class="link" sec:authorize="isAuthenticated()">Carrito</a>
+
+            <div class="dropdown" sec:authorize="isAuthenticated()">
+                <button class="btn-cuenta">
+                    <img th:src="@{/Iconos/usuario.png}" class="nav-icon" alt="Usuario">
+                    Mi Cuenta
+                    <img th:src="@{/Iconos/flecha-hacia-abajo.png}" class="nav-icon nav-arrow" alt="v">
+                </button>
+
+                <div class="dropdown-menu">
+                    <a th:href="@{/mi-cuenta}" class="dropdown-item">Ver estado</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="dropdown-item salir">Cerrar Sesión</button>
+                    </form>
+                </div>
+            </div>
+
+            <a th:href="@{/login}" class="btn btn-primary" sec:authorize="!isAuthenticated()">Iniciar Sesión</a>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    <section class="hero hero-center">
+        <h1 class="hero-title">Catálogo de Productos</h1>
+        <p class="hero-sub">Celulares y accesorios con stock actualizado en tiempo real</p>
+    </section>
+
+    <section class="toolbar">
+        <input id="buscador" class="input" placeholder="Buscar productos...">
+        <select id="filtro" class="input select">
+            <option value="">Todas las categorías</option>
+        </select>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+</main>
+
+<script th:src="@{/js/util.js}"></script>
+<script th:src="@{/js/dropdown.js}"></script>
+<script th:src="@{/js/catalogo.js}"></script>
+
+</body>
+</html>
+

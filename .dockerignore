@@ -1,0 +1,8 @@
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+.env
+# Nunca empaquetar credenciales dentro de la imagen
+src/main/resources/secretos.properties

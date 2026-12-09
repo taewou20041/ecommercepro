@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes Integrados - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/reportes.css(v=123)}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-inner">
+        <a th:href="@{/admin/panel}" class="brand-link">
+            <img th:src="@{/Iconos/logo.png}" alt="Logo" class="logo-img">
+            <h1 class="brand-text">ECommerce Pro - Admin</h1>
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/admin/panel}" class="nav-item">
+                <img th:src="@{/Iconos/grafico.png}" class="icono-nav"> Panel
+            </a>
+            <a th:href="@{/admin/reportes-integrados}" class="nav-item active">
+                <img th:src="@{/Iconos/reporte.png}" class="icono-nav"> Reportes
+            </a>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <button type="submit" class="btn-logout">
+                    <img th:src="@{/Iconos/salir.png}" class="icono-nav"> Salir
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="reportes-container">
+    <div class="header">
+        <h2>
+            <img th:src="@{/Iconos/reporte.png}" class="icono-small" alt="Icono Reporte" style="width:32px; height:32px; margin-right:10px; vertical-align:bottom;">
+            Reportes Integrados
+        </h2>
+        <p>Datos combinados de PostgreSQL y MongoDB</p>
+    </div>
+
+    <div class="report-card">
+        <div class="report-header">
+            <h3>Resumen General</h3>
+            <button class="btn-load" onclick="cargarResumenGeneral()">
+                <img th:src="@{/Iconos/reporte.png}" class="icono-small"> Actualizar
+            </button>
+        </div>
+        <div class="stats-grid" id="statsGeneral">
+            <div class="stat-box"><p>Cargando...</p></div>
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-header">
+            <h3>Clientes - Vista Integrada</h3>
+            <button class="btn-load" onclick="cargarClientesIntegrados()">
+                <img th:src="@{/Iconos/grupo.png}" class="icono-small"> Cargar Datos
+            </button>
+        </div>
+        <div id="clientesLista">
+            <p style="text-align: center; padding: 2rem; color:#888;">Haz clic en Cargar Datos</p>
+        </div>
+    </div>
+</div>
+
+<div id="modalCliente" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>
+                <img th:src="@{/Iconos/grupo.png}" class="icono-small">
+                Información del Cliente
+            </h3>
+            <span class="close-btn" onclick="cerrarModalCliente()">&times;</span>
+        </div>
+
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+
+            <div class="detalle-fila"><span class="icono" style="color:#667eea; background:#eef2ff;"><img th:src="@{/Iconos/lista.png}"></span><div><small>ID Cliente</small><div id="mcId" class="dato-fuerte">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/usuario.png}"></span><div><small>Nombre</small><div id="mcNombre" class="dato-fuerte">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/comentario.png}"></span><div><small>Email</small><div id="mcEmail">-</div></div></div>
+            <div class="detalle-fila"><span class="icono"><img th:src="@{/Iconos/telefono.png}"></span><div><small>Teléfono</small><div id="mcTelefono">-</div></div></div>
+            <div class="detalle-fila" style="border-bottom:none;"><span class="icono"><img th:src="@{/Iconos/direccion.png}"></span><div><small>Dirección</small><div id="mcDireccion">-</div></div></div>
+
+            <hr style="margin: 1rem 0; border:0; border-top:1px solid #eee;">
+
+            <h4 style="margin-bottom:0.5rem; color:#667eea; display:flex; align-items:center; gap:5px;">
+                <img th:src="@{/Iconos/engranaje.png}" class="icono-small"> Preferencias
+            </h4>
+            <div id="boxPreferencias" style="background:#f9fafb; padding:10px; border-radius:6px; font-size:0.9rem; border:1px solid #eee; margin-bottom:1rem;">
+                <p style="color:#999;">Cargando...</p>
+            </div>
+
+            <h4 style="margin-bottom:0.5rem; color:#667eea; display:flex; align-items:center; gap:5px;">
+                <img th:src="@{/Iconos/comentario.png}" class="icono-small"> Mensajes Recibidos
+            </h4>
+            <div id="listaComentariosMongo">
+                <p style="color:#999;">Cargando...</p>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cerrar" onclick="cerrarModalCliente()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/util.js?v=11"></script>
+<script src="/js/reportes.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Crear Cuenta</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">ECommerce <span>Pro</span></div>
+        <nav class="nav">
+            <a th:href="@{/}" class="link">Catálogo</a>
+            <a th:href="@{/login}" class="btn btn-primary">Iniciar Sesión</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    <section class="panel">
+        <h1 class="title text-center">Crear Cuenta</h1>
+        <p class="subtitle text-center">Únete a nuestra plataforma</p>
+
+        <!-- names alineados con tu AutenticacionControlador -->
+        <form th:action="@{/registro}" method="post" class="form visible">
+            <label>Nombre de usuario *</label>
+            <input type="text"
+                   name="nombreUsuario"
+                   placeholder="Tu nombre de usuario"
+                   required
+                   minlength="4"
+                   maxlength="80"
+                   pattern="[a-zA-Z0-9_-]+"
+                   title="Solo letras, números, guiones y guiones bajos">
+
+            <label>Contraseña *</label>
+            <input type="password"
+                   name="contrasena"
+                   placeholder="Mínimo 6 caracteres"
+                   required
+                   minlength="6"
+                   maxlength="100"
+                   title="La contraseña debe tener al menos 6 caracteres">
+
+            <!-- Campos opcionales para que luego guardes Cliente si lo deseas -->
+            <label>Nombre completo</label>
+            <input type="text"
+                   name="nombre"
+                   placeholder="Tu nombre completo"
+                   minlength="2"
+                   maxlength="120">
+
+            <label>Email *</label>
+            <input type="email"
+                   name="email"
+                   placeholder="tu@email.com"
+                   required
+                   maxlength="160">
+
+            <label>Teléfono</label>
+            <input type="tel"
+                   name="telefono"
+                   placeholder="+1234567890"
+                   pattern="[0-9+\-\s()]+"
+                   maxlength="40"
+                   title="Solo números, espacios y los caracteres + - ( )">
+
+            <button class="btn btn-primary" type="submit">Crear Cuenta</button>
+
+            <p class="error" th:if="${error}" th:text="${error}"></p>
+            <p class="info" th:if="${mensaje}" th:text="${mensaje}"></p>
+        </form>
+
+        <p class="hint">
+            ¿Ya tienes cuenta?
+            <a th:href="@{/login}">Inicia sesión</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

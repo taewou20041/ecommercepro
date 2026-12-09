@@ -1,0 +1,267 @@
+:root{
+  --bg:#ffffff;
+  --text:#0f172a;
+  --muted:#64748b;
+  --border:#e5e7eb;
+
+  /* COLORES PRINCIPALES DEL CATÁLOGO */
+  --brand:#ec4899;
+  --brand-hover:#be185d;
+  --brand2:#8b5cf6;
+
+  --panel:#ffffff;
+  --shadow:0 18px 40px rgba(0,0,0,.08);
+  --error:#ef4444;
+
+  --slate-50:#f8fafc;
+  --slate-900:#1e293b;
+  --slate-700:#334155;
+}
+
+*{
+    box-sizing:border-box
+}
+
+
+html,body{
+    height:100%
+}
+
+
+body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;
+    background:var(--bg);
+    color:var(--text)
+}
+
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#fff;
+    border-bottom:1px solid var(--border)
+}
+
+
+.topbar-inner{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px
+}
+
+
+.brand{
+  font-size: 22px;       /* tamaño igual al catálogo */
+  font-weight: 800;
+  color:#1e293b;         /* azul oscuro catálogo */
+}
+
+.brand span{
+  color:#ec4899;         /* rosado catálogo */
+}
+
+
+.nav{
+display:flex;
+gap:12px;
+align-items:center
+}
+
+
+.link{
+color:var(--muted);
+text-decoration:none;
+font-weight:600
+}
+
+
+.link:hover{
+color:#111827
+}
+
+
+.btn{
+    border:1px solid var(--border);
+    background:#fff;
+    color:#111827;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer
+}
+
+
+/*.btn-ghost.active{
+    background:#f8fafc
+}*/
+
+.wrap{
+    min-height:calc(100vh - 56px);
+    display:grid;
+    place-items:center;
+    padding:24px
+}
+
+
+.panel{
+  width:100%;
+  max-width:520px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+
+
+.title{
+    margin:8px 0 4px;
+    font-size:22px;
+    font-weight:800;
+    text-align:center;
+}
+
+
+.subtitle{
+    margin:0 0 12px;
+    color:var(--muted);
+    text-align:center;
+}
+
+
+.form{
+    padding:10px 6px
+}
+
+
+label{
+    display:block;
+    margin:10px 0 6px;
+    color:var(--muted);
+    font-size:14px
+}
+
+
+input{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:#111827;
+  outline:none;
+}
+
+
+input:focus{
+    border-color:#c7d2fe;
+    box-shadow:0 0 0 4px rgba(129,140,248,.25)
+}
+
+
+
+.btn-primary{
+  width:100%;
+  margin-top:14px;
+  font-weight:700;
+  border:none;
+  background: var(--brand);               /* rosado sólido */
+  color:#fff;
+  padding:10px 12px;
+  border-radius: 10px;                    /* radio consistente con catálogo */
+  box-shadow: 0 6px 14px rgba(236,72,153,0.18); /* sombra rosada suave */
+  transition: transform .15s ease, box-shadow .2s ease, filter .12s ease;
+}
+
+.btn-primary:hover{
+  background: var(--brand-hover);         /* hover rosado más oscuro */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(236,72,153,0.30);
+}
+
+.btn-primary:active{
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px rgba(236,72,153,0.18);
+}
+
+
+.hint{
+    margin-top:12px;
+    color:var(--muted);
+    text-align:center
+}
+
+
+.hint a{
+    color:#111827;
+    text-decoration:underline
+}
+
+
+.info{
+    color:#0369a1;
+    margin-top:10px
+}
+
+
+.error{
+    color:var(--error);
+    margin-top:10px;
+    font-weight:700
+}
+
+
+/* BOTON INICIAR SESION - header (igual que catálogo) */
+.btn-IniciarSesión {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  box-shadow: 0 6px 14px rgba(236,72,153,0.30);
+
+  /* NO PERMITIR NINGÚN MOVIMIENTO */
+  transform: none !important;
+  transition: box-shadow .2s ease, filter .12s ease !important;
+
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* HOVER sin movimiento */
+.btn-IniciarSesión:hover {
+  background: var(--brand-hover);
+  filter: brightness(1.03);
+  box-shadow: 0 8px 18px rgba(236,72,153,0.35);
+  transform: none !important;
+}
+
+/* ACTIVE sin movimiento */
+.btn-IniciarSesión:active {
+  transform: none !important;
+  box-shadow: 0 4px 10px rgba(236,72,153,0.22);
+}
+
+/* Eliminar subrayado en botones y enlaces */
+a, button {
+  text-decoration: none !important;
+}
+
+/* Evitar que aparezca subrayado en hover */
+a:hover, button:hover {
+  text-decoration: none !important;
+}
+
+a button {
+  text-decoration: none !important;
+  border: none;
+  outline: none;
+}

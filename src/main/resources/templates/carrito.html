@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carrito</title>
+    <link rel="stylesheet" th:href="@{/css/catalogo.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">ECommerce <span>Pro</span></div>
+        <nav class="nav">
+            <a th:href="@{/}" class="link">Catálogo</a>
+            <a th:href="@{/carrito}" class="link">Carrito</a>
+            <div class="dropdown">
+                <button class="btn-cuenta">
+                    <img th:src="@{/Iconos/usuario.png}" class="nav-icon" alt="">
+                    Mi Cuenta
+                    <img th:src="@{/Iconos/flecha-hacia-abajo.png}" class="nav-icon nav-arrow" alt="">
+                </button>
+                <div class="dropdown-menu">
+                    <a th:href="@{/mi-cuenta}" class="dropdown-item">Ver estado</a>
+                    <form th:action="@{/logout}" method="post">
+                        <button type="submit" class="dropdown-item salir">Cerrar Sesión</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+
+    <section id="empty" class="card" style="text-align:center; padding:28px; border-radius:14px; display:none">
+        <div>
+            <img th:src="@{/Iconos/bolsa-de-la-compra.png}" class="empty-cart-icon" alt="Carrito vacío">
+        </div>
+        <h3 style="margin:8px 0 0">Carrito vacío</h3>
+        <p class="hero-sub">No tienes productos en tu carrito. ¡Explora nuestro catálogo!</p>
+    </section>
+
+    <div id="list" class="list" style="display:none; gap:12px"></div>
+
+    <div id="summary" class="card" style="display:none; margin-top:12px; padding:14px; border-radius:12px; align-items:center; justify-content:space-between">
+        <div><strong>Total:</strong> <span id="total">S/ 0.00</span></div>
+        <div style="display:flex; gap:8px">
+            <button class="btn btn-secondary" type="button" onclick="vaciarCarrito()">Vaciar</button>
+            <button class="btn btn-primary" type="button" onclick="comprar()">Comprar</button>
+        </div>
+    </div>
+</main>
+
+<script th:src="@{/js/util.js}"></script>
+<script th:src="@{/js/dropdown.js}"></script>
+<script th:src="@{/js/carrito.js}"></script>
+</body>
+</html>
